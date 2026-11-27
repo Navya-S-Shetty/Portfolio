@@ -5,7 +5,7 @@ function handleScrollReveal() {
   const currentScrollY = window.scrollY;
 
   if (currentScrollY > lastScrollY) {
-    reveals.forEach(el => {
+    reveals.forEach((el) => {
       const rect = el.getBoundingClientRect();
 
       if (rect.top < window.innerHeight - 120) {
@@ -19,7 +19,6 @@ function handleScrollReveal() {
 
 window.addEventListener("scroll", handleScrollReveal);
 window.addEventListener("load", handleScrollReveal);
-
 
 const heroButtons = document.querySelectorAll(".hero-actions .btn");
 
@@ -35,68 +34,83 @@ function openProject(type) {
   const overlay = document.getElementById("overlay");
   const content = document.getElementById("overlayContent");
 
-  if (type === "travel") {
+  if (type === "foodigo") {
     content.innerHTML = `
-      <h2>Smart Travel Planner</h2>
-
-      <p></p>
-
+      <h2>Foodigo</h2>
+      <p><strong class="tech-stack">
+        Python, Django, SQLite, HTML, CSS, JavaScript, Razorpay
+      </strong></p>
       <p>
-  <strong class="tech-stack">
-    Java, Spring Boot, Spring Security, Hibernate, REST API
-  </strong>
-</p>
-
-<p>
-  Smart Travel Planner is a full stack web application designed to help users
-  plan trips efficiently based on location, budget, and preferences.
-</p>
-
-<p>
-  The system provides personalized travel recommendations by processing user
-  inputs and integrating backend business logic through RESTful services.
-  Secure authentication and role-based access control were implemented using
-  Spring Security.
-</p>
-
-<p>
-  The application features a responsive user interface and a scalable backend
-  architecture, making it suitable for real-world deployment and future
-  feature expansion.
-</p>
-
+        Foodigo is a full stack food delivery web application
+        that allows users to browse food items and place orders.
+      </p>
+      <p>
+        The application includes food management, order processing
+        and Razorpay payment integration.
+      </p>
     `;
-  }
-
-  if (type === "food") {
+  } else if (type === "travel") {
+    content.innerHTML = `
+      <h2>Smart Trip Planner</h2>
+      <p><strong class="tech-stack">
+        Java, Spring Boot, Spring Security, Hibernate, REST API
+      </strong></p>
+      <p>
+        Smart Trip Planner is a full stack web application designed
+        to help users plan trips based on location, budget and preferences.
+      </p>
+      <p>
+        The system provides personalized travel recommendations through
+        backend business logic and RESTful services. Secure authentication
+        and role-based access control were implemented using Spring Security.
+      </p>
+    `;
+  } else if (type === "task") {
+    content.innerHTML = `
+      <h2>Task Manager</h2>
+      <p><strong class="tech-stack">
+        React.js, Redux Toolkit, JavaScript, Node.js
+      </strong></p>
+      <p>
+        Developed a task management application using React.js
+        and Redux Toolkit to manage application state.
+      </p>
+    `;
+  } else if (type === "military") {
+    content.innerHTML = `
+      <h2>Military Asset Management System</h2>
+      <p><strong class="tech-stack">
+        React.js, MySQL, Python, Django, Node.js
+      </strong></p>
+      <p>
+        Military Asset Management System is a web-based application
+        designed to manage and track military equipment inventory
+        across multiple bases.
+      </p>
+      <p>
+        The system manages purchases, transfers, assignments and
+        expenditures while maintaining accurate inventory balances.
+        It also provides a dashboard with filters for date, base
+        and equipment type.
+      </p>
+    `;
+  } else if (type === "food") {
     content.innerHTML = `
       <h2>Food Calorie Estimation</h2>
-
-      <p></p>
-
-    <p>
-  <strong class="tech-stack">
-    Python, YOLOv8, CVAT, Streamlit, Deep Learning
-  </strong>
-</p>
-
-<p>
-  Food Calorie Estimation is an AI-based system that analyzes food images and
-  estimates calorie content using deep learning techniques.
-</p>
-
-<p>
-  The project uses object detection models to identify food items from images.
-  Datasets were manually annotated using CVAT to improve detection accuracy.
-</p>
-
-<p>
-  A user-friendly interface was developed using Streamlit, allowing users to
-  upload images and receive instant calorie estimations, demonstrating a
-  practical application of computer vision in healthcare and nutrition.
-</p>
-
+      <p><strong class="tech-stack">
+        Python, YOLOv8, CVAT, Streamlit, Deep Learning
+      </strong></p>
+      <p>
+        Food Calorie Estimation is an AI-based system that analyzes
+        food images and estimates calorie content.
+      </p>
+      <p>
+        The project uses object detection models to identify food items
+        from images. Datasets were manually annotated using CVAT.
+      </p>
     `;
+  } else {
+    return;
   }
 
   overlay.classList.add("show");
@@ -115,10 +129,9 @@ function scrollToContact() {
 
   contact.scrollIntoView({
     behavior: "smooth",
-    block: "start"
+    block: "start",
   });
 }
-
 
 window.addEventListener("load", () => {
   const hero = document.querySelector(".hero-once");
@@ -131,8 +144,7 @@ window.addEventListener("load", () => {
   }
 });
 
-
-document.addEventListener("keydown", e => {
+document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     const overlay = document.getElementById("overlay");
     if (overlay.classList.contains("show")) {
@@ -140,13 +152,3 @@ document.addEventListener("keydown", e => {
     }
   }
 });
-
-
-
-
-
-
-
-
-
-
